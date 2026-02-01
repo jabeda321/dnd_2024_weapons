@@ -4,44 +4,48 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>D&D 2024 Weapons & Properties</title>
-    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&family=Noto+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Crimson+Pro:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-main: #f8f5f0;
-            --bg-gradient-start: #f8f5f0;
+            --bg-main: #1a1614;
+            --bg-gradient-start: #0d0b0a;
+            --bg-gradient-end: #1a1614;
+            --bg-card: #242220;
+            --bg-card-hover: #2d2a27;
+            --bg-card-item: #1e1c1a;
+            --bg-header: #8b2e2e;
+            --bg-header-end: #6b1e1e;
+            --border-main: #4a3f35;
+            --border-hover: #8b7355;
+            --text-primary: #e8dfd0;
+            --text-secondary: #b8a890;
+            --text-title: #f5ead8;
+            --text-accent: #d4a574;
+            --text-link: #c9965f;
+            --shadow: rgba(0,0,0,0.6);
+            --accent-red: #c53030;
+            --accent-gold: #d4af37;
+        }
+
+        [data-theme="light"] {
+            --bg-main: #f5f0e8;
+            --bg-gradient-start: #f5f0e8;
             --bg-gradient-end: #e8dfd0;
             --bg-card: #fff;
             --bg-card-hover: #f0ebe0;
             --bg-card-item: #fafaf8;
-            --bg-header: #d9ccb8;
-            --bg-header-end: #c4b5a0;
+            --bg-header: #8b2e2e;
+            --bg-header-end: #6b1e1e;
             --border-main: #bfa88e;
             --border-hover: #8b7355;
-            --text-primary: #3a3a3a;
+            --text-primary: #2c2416;
             --text-secondary: #5a4a3a;
-            --text-title: #2c2416;
+            --text-title: #1a0f0f;
             --text-accent: #8b7355;
             --text-link: #6b5545;
             --shadow: rgba(0,0,0,0.1);
-        }
-
-        [data-theme="dark"] {
-            --bg-main: #1a1612;
-            --bg-gradient-start: #1a1612;
-            --bg-gradient-end: #0f0d0a;
-            --bg-card: #2a2420;
-            --bg-card-hover: #3a3430;
-            --bg-card-item: #322e28;
-            --bg-header: #3d3528;
-            --bg-header-end: #2d2518;
-            --border-main: #5a4a3a;
-            --border-hover: #8b7355;
-            --text-primary: #e8dfd0;
-            --text-secondary: #c4b5a0;
-            --text-title: #f8f5f0;
-            --text-accent: #d9ccb8;
-            --text-link: #bfa88e;
-            --shadow: rgba(0,0,0,0.4);
+            --accent-red: #c53030;
+            --accent-gold: #d4af37;
         }
 
         * {
@@ -51,10 +55,10 @@
         }
 
         body {
-            font-family: 'Noto Sans', sans-serif;
+            font-family: 'Crimson Pro', serif;
             background: var(--bg-main);
             color: var(--text-primary);
-            line-height: 1.5;
+            line-height: 1.6;
             transition: background-color 0.3s, color 0.3s;
         }
 
@@ -62,92 +66,120 @@
             background: linear-gradient(to bottom, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
             min-height: 100vh;
             padding: 20px;
+            position: relative;
+        }
+
+        .page-background::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(139, 46, 46, 0.03) 2px, rgba(139, 46, 46, 0.03) 4px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
         }
 
         .search-container {
-            max-width: 1600px;
-            margin: 0 auto 20px;
             background: var(--bg-card);
             border: 2px solid var(--border-main);
-            border-radius: 4px;
-            padding: 15px;
-            box-shadow: 0 2px 8px var(--shadow);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 20px var(--shadow);
             display: flex;
-            gap: 10px;
+            gap: 15px;
             align-items: center;
         }
 
         .search-box {
             flex: 1;
-            padding: 12px 15px;
+            padding: 14px 18px;
             font-size: 1.1em;
             border: 2px solid var(--border-main);
-            border-radius: 4px;
-            font-family: 'Noto Sans', sans-serif;
+            border-radius: 6px;
+            font-family: 'Crimson Pro', serif;
             background: var(--bg-card-item);
             color: var(--text-primary);
+            transition: all 0.3s;
         }
 
         .search-box:focus {
             outline: none;
-            border-color: var(--border-hover);
+            border-color: var(--accent-red);
+            box-shadow: 0 0 0 3px rgba(197, 48, 48, 0.2);
             background: var(--bg-card);
         }
 
         .theme-toggle {
-            padding: 10px 20px;
-            background: var(--bg-header);
-            border: 2px solid var(--border-main);
-            border-radius: 4px;
+            padding: 14px 24px;
+            background: linear-gradient(135deg, var(--bg-header) 0%, var(--bg-header-end) 100%);
+            border: 2px solid var(--accent-red);
+            border-radius: 6px;
             color: var(--text-title);
-            font-family: 'Noto Sans', sans-serif;
+            font-family: 'Crimson Pro', serif;
             font-size: 1em;
+            font-weight: 600;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: all 0.3s;
             white-space: nowrap;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
         }
 
         .theme-toggle:hover {
-            background: var(--bg-header-end);
-            border-color: var(--border-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(197, 48, 48, 0.4);
         }
 
         .page {
-            max-width: 1600px;
-            margin: 0 auto;
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
-            gap: 20px;
+            gap: 25px;
         }
 
         .section-container {
             background: var(--bg-card);
             border: 2px solid var(--border-main);
-            border-radius: 4px;
-            box-shadow: 0 2px 8px var(--shadow);
+            border-radius: 8px;
+            box-shadow: 0 4px 15px var(--shadow);
             overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .section-container:hover {
+            transform: translateY(-2px);
         }
 
         .section-title {
-            background: linear-gradient(to bottom, var(--bg-header) 0%, var(--bg-header-end) 100%);
-            border-bottom: 2px solid var(--border-main);
-            padding: 12px 15px;
-            font-family: 'Lora', serif;
-            font-size: 1.3em;
+            background: linear-gradient(135deg, var(--bg-header) 0%, var(--bg-header-end) 100%);
+            border-bottom: 3px solid var(--accent-red);
+            padding: 16px 20px;
+            font-family: 'Cinzel', serif;
+            font-size: 1.4em;
             font-weight: 700;
             color: var(--text-title);
-            text-shadow: 0 1px 0 rgba(255,255,255,0.1);
+            text-shadow: 0 2px 4px rgba(0,0,0,0.4);
+            letter-spacing: 1px;
         }
 
         .float-right {
             float: right;
-            font-size: 0.85em;
-            font-weight: 400;
-            color: var(--text-secondary);
+            font-size: 0.8em;
+            font-weight: 600;
+            opacity: 0.9;
         }
 
         .section-content {
-            padding: 15px;
+            padding: 18px;
             max-height: 600px;
             overflow-y: auto;
         }
@@ -155,41 +187,44 @@
         .section-subtitle {
             font-style: italic;
             color: var(--text-secondary);
-            margin-bottom: 12px;
-            padding-bottom: 8px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
             border-bottom: 1px solid var(--border-main);
         }
 
         .item {
             display: flex;
             align-items: center;
-            margin-bottom: 8px;
-            padding: 10px;
+            margin-bottom: 10px;
+            padding: 12px;
             background: var(--bg-card-item);
-            border-left: 3px solid var(--border-main);
+            border-left: 4px solid var(--accent-red);
+            border-radius: 4px;
             cursor: pointer;
-            transition: all 0.15s ease;
+            transition: all 0.2s ease;
         }
 
         .item:hover {
             background: var(--bg-card-hover);
-            border-left-color: var(--border-hover);
-            transform: translateX(3px);
+            border-left-color: var(--accent-gold);
+            transform: translateX(4px);
+            box-shadow: 0 2px 8px rgba(139, 46, 46, 0.3);
         }
 
         .item-icon {
-            width: 40px;
-            height: 40px;
-            min-width: 40px;
-            margin-right: 12px;
-            background: linear-gradient(135deg, var(--bg-header) 0%, var(--bg-header-end) 100%);
-            border: 2px solid var(--border-main);
+            width: 44px;
+            height: 44px;
+            min-width: 44px;
+            margin-right: 14px;
+            background: linear-gradient(135deg, #8b2e2e 0%, #6b1e1e 100%);
+            border: 2px solid var(--accent-gold);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 20px;
-            color: var(--text-title);
+            font-size: 22px;
+            color: var(--accent-gold);
+            text-shadow: 0 1px 2px rgba(0,0,0,0.5);
         }
 
         .item-text {
@@ -199,14 +234,14 @@
         .item-title {
             font-weight: 700;
             color: var(--text-title);
-            font-size: 1.05em;
+            font-size: 1.1em;
+            margin-bottom: 2px;
         }
 
         .item-desc {
-            font-size: 0.9em;
+            font-size: 0.95em;
             color: var(--text-secondary);
-            margin-top: 2px;
-            line-height: 1.3;
+            line-height: 1.4;
         }
 
         .modal {
@@ -217,7 +252,8 @@
             width: 100%;
             height: 100%;
             z-index: 1000;
-            background: rgba(0,0,0,0.7);
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(4px);
         }
 
         .modal.show {
@@ -229,43 +265,44 @@
 
         .modal-dialog {
             background: var(--bg-card);
-            border: 2px solid var(--border-main);
-            border-radius: 4px;
+            border: 3px solid var(--accent-red);
+            border-radius: 10px;
             max-width: 900px;
             width: 100%;
             max-height: 85vh;
             overflow-y: auto;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            box-shadow: 0 10px 50px rgba(0,0,0,0.8);
         }
 
         .modal-header {
-            background: linear-gradient(to bottom, var(--bg-header) 0%, var(--bg-header-end) 100%);
-            border-bottom: 2px solid var(--border-main);
-            padding: 15px 20px;
+            background: linear-gradient(135deg, var(--bg-header) 0%, var(--bg-header-end) 100%);
+            border-bottom: 3px solid var(--accent-gold);
+            padding: 20px 25px;
         }
 
         .modal-title {
-            font-family: 'Lora', serif;
-            font-size: 1.6em;
+            font-family: 'Cinzel', serif;
+            font-size: 1.8em;
             font-weight: 700;
             color: var(--text-title);
+            text-shadow: 0 2px 4px rgba(0,0,0,0.4);
         }
 
         .modal-body {
-            padding: 25px;
+            padding: 30px;
             line-height: 1.8;
             color: var(--text-primary);
         }
 
         .weapon-stats {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
             gap: 15px;
-            margin-bottom: 20px;
+            margin-bottom: 25px;
             padding: 20px;
             background: var(--bg-card-item);
-            border-radius: 4px;
-            border: 1px solid var(--border-main);
+            border-radius: 6px;
+            border: 2px solid var(--border-main);
         }
 
         .stat-item {
@@ -277,68 +314,73 @@
             font-size: 0.85em;
             color: var(--text-secondary);
             text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-bottom: 4px;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            font-weight: 600;
         }
 
         .stat-value {
             font-weight: 700;
             color: var(--text-title);
-            font-size: 1.1em;
+            font-size: 1.15em;
         }
 
         .property-section {
-            margin-top: 20px;
-            padding-top: 20px;
+            margin-top: 25px;
+            padding-top: 25px;
             border-top: 2px solid var(--border-main);
         }
 
         .property-title {
+            font-family: 'Cinzel', serif;
             font-weight: 700;
-            color: var(--text-accent);
-            margin-bottom: 10px;
-            font-size: 1.05em;
+            color: var(--accent-gold);
+            margin-bottom: 15px;
+            font-size: 1.15em;
         }
 
         .property-desc {
             margin-bottom: 15px;
-            line-height: 1.7;
+            line-height: 1.8;
         }
 
         .property-link {
             color: var(--text-link);
             cursor: pointer;
             text-decoration: underline;
-            font-weight: 600;
+            font-weight: 700;
+            transition: color 0.2s;
         }
 
         .property-link:hover {
-            color: var(--border-hover);
+            color: var(--accent-gold);
         }
 
         .weapon-links {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
+            gap: 10px;
             margin-top: 15px;
         }
 
         .weapon-link {
-            padding: 6px 12px;
+            padding: 8px 16px;
             background: var(--bg-card-item);
-            border: 1px solid var(--border-main);
-            border-radius: 4px;
+            border: 2px solid var(--border-main);
+            border-radius: 6px;
             color: var(--text-link);
             cursor: pointer;
-            font-size: 0.9em;
+            font-size: 0.95em;
+            font-weight: 600;
             transition: all 0.2s;
         }
 
         .weapon-link:hover {
             background: var(--bg-card-hover);
-            border-color: var(--border-hover);
-            color: var(--text-accent);
-            transform: translateY(-1px);
+            border-color: var(--accent-red);
+            color: var(--accent-gold);
+            transform: translateY(-2px);
+            box-shadow: 0 3px 8px rgba(139, 46, 46, 0.4);
         }
 
         .hidden {
@@ -365,12 +407,14 @@
     </style>
 </head>
 <body class="page-background">
-    <div class="search-container">
-        <input type="text" id="searchBox" class="search-box" placeholder="Search weapons, properties, masteries... (e.g., longsword, vex, finesse)">
-        <button id="themeToggle" class="theme-toggle">🌙 Dark Mode</button>
+    <div class="container">
+        <div class="search-container">
+            <input type="text" id="searchBox" class="search-box" placeholder="Search weapons, properties, masteries...">
+            <button id="themeToggle" class="theme-toggle">☀️ Light Mode</button>
+        </div>
+        
+        <div class="page" id="sections"></div>
     </div>
-    
-    <div class="page" id="sections"></div>
 
     <div class="modal" id="modal">
         <div class="modal-dialog">
@@ -1004,6 +1048,7 @@ const weaponsData = {
     }
   ]
 };
+;
 
 // Theme toggle
 const themeToggle = document.getElementById('themeToggle');
@@ -1088,13 +1133,6 @@ function getPropertyIcon(property) {
     return icons[property] || '◆';
 }
 
-function getDamageType(damage) {
-    if (damage.includes('Bludgeoning')) return 'Bludgeoning';
-    if (damage.includes('Piercing')) return 'Piercing';
-    if (damage.includes('Slashing')) return 'Slashing';
-    return 'Physical';
-}
-
 function getCategoryName(category) {
     const names = {
         'simple_melee': 'Simple Melee',
@@ -1159,17 +1197,19 @@ function openWeapon(weapon) {
     if (properties.length > 0 || weapon.properties !== '—') {
         bodyHTML += '<div class="property-section">';
         bodyHTML += '<div class="property-title">Properties</div>';
-        bodyHTML += '<div class="property-desc">' + weapon.properties + '</div>';
         
-        properties.forEach(prop => {
-            if (weaponsData.properties[prop]) {
-                bodyHTML += `
-                    <div class="property-desc">
-                        <strong><span class="property-link" data-property="${prop}">${prop}:</span></strong> ${weaponsData.properties[prop]}
-                    </div>
-                `;
-            }
-        });
+        // Show properties as clickable badges
+        if (properties.length > 0) {
+            bodyHTML += '<div class="weapon-links">';
+            properties.forEach(prop => {
+                bodyHTML += `<span class="weapon-link" data-property="${prop}">${prop}</span>`;
+            });
+            bodyHTML += '</div>';
+            bodyHTML += '<div class="property-desc" style="margin-top: 10px;">' + weapon.properties + '</div>';
+        } else {
+            bodyHTML += '<div class="property-desc">' + weapon.properties + '</div>';
+        }
+        
         bodyHTML += '</div>';
     }
     
@@ -1186,7 +1226,8 @@ function openWeapon(weapon) {
     
     modalBody.innerHTML = bodyHTML;
     
-    modalBody.querySelectorAll('.property-link[data-property]').forEach(link => {
+    // Add click handlers for property badges
+    modalBody.querySelectorAll('.weapon-link[data-property]').forEach(link => {
         link.addEventListener('click', (e) => {
             e.preventDefault();
             const prop = link.dataset.property;
@@ -1194,6 +1235,7 @@ function openWeapon(weapon) {
         });
     });
     
+    // Add click handlers for mastery link
     modalBody.querySelectorAll('.property-link[data-mastery]').forEach(link => {
         link.addEventListener('click', (e) => {
             e.preventDefault();
@@ -1212,10 +1254,10 @@ function openProperty(propertyName) {
     const propertyEntry = weaponsData.property_entries.find(p => p.name === propertyName);
     
     let bodyHTML = '<div class="property-section">';
-    bodyHTML += `<div class="property-desc">${weaponsData.properties[propertyName]}</div>`;
+    bodyHTML += `<div class="property-desc"><strong>${propertyName}:</strong> ${weaponsData.properties[propertyName]}</div>`;
     
     if (propertyEntry && propertyEntry.weapons.length > 0) {
-        bodyHTML += '<div class="property-title">Weapons with this Property:</div>';
+        bodyHTML += '<div class="property-title" style="margin-top: 20px;">Weapons with this Property:</div>';
         bodyHTML += '<div class="weapon-links">';
         propertyEntry.weapons.forEach(weaponName => {
             bodyHTML += `<span class="weapon-link" data-weapon="${weaponName}">${weaponName}</span>`;
@@ -1237,6 +1279,9 @@ function openProperty(propertyName) {
             }
         });
     });
+    
+    modal.classList.add('show');
+    document.body.style.overflow = 'hidden';
 }
 
 function openMastery(masteryName) {
@@ -1245,10 +1290,10 @@ function openMastery(masteryName) {
     const masteryEntry = weaponsData.mastery_entries.find(m => m.name === masteryName);
     
     let bodyHTML = '<div class="property-section">';
-    bodyHTML += `<div class="property-desc">${weaponsData.mastery[masteryName]}</div>`;
+    bodyHTML += `<div class="property-desc"><strong>${masteryName}:</strong> ${weaponsData.mastery[masteryName]}</div>`;
     
     if (masteryEntry && masteryEntry.weapons.length > 0) {
-        bodyHTML += '<div class="property-title">Weapons with this Mastery:</div>';
+        bodyHTML += '<div class="property-title" style="margin-top: 20px;">Weapons with this Mastery:</div>';
         bodyHTML += '<div class="weapon-links">';
         masteryEntry.weapons.forEach(weaponName => {
             bodyHTML += `<span class="weapon-link" data-weapon="${weaponName}">${weaponName}</span>`;
@@ -1270,6 +1315,9 @@ function openMastery(masteryName) {
             }
         });
     });
+    
+    modal.classList.add('show');
+    document.body.style.overflow = 'hidden';
 }
 
 function closeModal() {
@@ -1443,6 +1491,4 @@ function renderSections() {
 }
 
 renderSections();
-    </script>
-</body>
-</html>
+</script></body></html>
